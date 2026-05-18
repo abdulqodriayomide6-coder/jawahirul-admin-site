@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel | Madrasatu jawahiru-l-hidayatu-l-islamiyyah li-t-taleemu-l-arabiyy wa-l-islamiyy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2D4F;--purple:#4B2A7D;--gold:#F5A623;--gold2:#E09210;
+  --dark:#111827;--darker:#0D1321;--white:#ffffff;--off-white:#F8F9FA;
+  --text:#1e2d3d;--muted:#6b8096;--border:#e0e8f0;
+  --light-bg:#F4F6FA;--red:#d94f4f;
+  --shadow:0 4px 24px rgba(0,0,0,.12);--radius:12px;--radius-lg:18px;
+}
+html,body{font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:linear-gradient(135deg,#e8eef8 0%,#f0e8f8 100%)}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 15% 20%,rgba(75,42,125,.07) 0%,transparent 55%),radial-gradient(circle at 85% 80%,rgba(27,45,79,.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+/* LOCK */
+.lock{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#1B2D4F,#4B2A7D);display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-card{background:rgba(255,255,255,.97);border-radius:24px;padding:44px 38px;width:100%;max-width:400px;box-shadow:0 32px 80px rgba(0,0,0,.4);text-align:center;animation:popIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.lock-logo{width:78px;height:78px;border-radius:16px;overflow:hidden;border:2px solid var(--border);background:white;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.lock-logo img{width:100%;height:100%;object-fit:contain}
+.lock-card h2{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.lock-card p{font-size:13px;color:var(--muted);margin-bottom:26px;line-height:1.55}
+.lock-inp{width:100%;padding:15px;border:2px solid var(--border);border-radius:11px;font-family:'DM Sans',sans-serif;font-size:26px;text-align:center;letter-spacing:.5em;color:var(--navy);outline:none;transition:border-color .2s;background:var(--off-white);margin-bottom:10px}
+.lock-inp:focus{border-color:var(--purple);background:white}
+.lock-inp.err{border-color:var(--red);animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lock-err{font-size:12px;color:var(--red);min-height:16px;margin-bottom:14px}
+.lock-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--purple),var(--navy));color:white;border:none;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.lock-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ADMIN WRAP */
+.admin-wrap{display:none;min-height:100vh;flex-direction:column;position:relative;z-index:1}
+
+/* HEADER */
+.a-header{background:linear-gradient(90deg,var(--purple),var(--navy));padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;box-shadow:0 3px 20px rgba(0,0,0,.25);position:sticky;top:0;z-index:50}
+.a-hdr-l{display:flex;align-items:center;gap:11px}
+.a-logo{width:38px;height:38px;border-radius:8px;overflow:hidden;border:1.5px solid rgba(255,255,255,.3);background:white;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.a-logo img{width:100%;height:100%;object-fit:contain}
+.a-hdr-title .en{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:white}
+.a-hdr-title .ar{font-family:'Noto Naskh Arabic',serif;font-size:10px;color:rgba(255,255,255,.55);direction:rtl}
+.a-hdr-r{display:flex;gap:8px}
+.hdr-link{padding:7px 14px;border-radius:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .2s}
+.hdr-link:hover{background:rgba(255,255,255,.22)}
+
+/* TABS */
+.tabs-bar{background:white;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;padding:0 22px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tab{padding:13px 18px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;user-select:none}
+.tab:hover{color:var(--purple)}
+.tab.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:600}
+
+/* MAIN */
+.a-main{max-width:1060px;margin:0 auto;padding:26px 18px 48px;flex:1}
+.sec-page{display:none;animation:fadeUp .3s ease}
+.sec-page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pg-hdr{margin-bottom:22px}
+.pg-hdr h2{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.pg-hdr p{font-size:12.5px;color:var(--muted)}
+
+/* CARDS */
+.a-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
+.a-card-hdr{background:linear-gradient(90deg,var(--purple),var(--navy));padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.a-card-hdr h3{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:white}
+.badge{background:rgba(255,255,255,.18);color:rgba(255,255,255,.9);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.22)}
+.a-card-body{padding:18px}
+
+/* FORMS */
+.f-row{display:flex;gap:11px;flex-wrap:wrap}
+.f-group{display:flex;flex-direction:column;gap:5px;flex:1;min-width:155px}
+.f-group label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.f-inp{padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:var(--off-white);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.f-inp:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(75,42,125,.07);background:white}
+textarea.f-inp{resize:vertical;min-height:72px}
+.upload-zone{position:relative;border:2px dashed var(--border);border-radius:8px;background:var(--off-white);cursor:pointer;transition:all .2s;padding:11px;display:flex;align-items:center;gap:9px;min-height:52px}
+.upload-zone:hover{border-color:var(--purple);background:#f9f4ff}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.up-prev{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);flex-shrink:0}
+.up-prev.hidden{display:none}
+.up-hint{font-size:11.5px;color:var(--muted);flex:1}
+.up-hint strong{color:var(--purple)}
+.up-fname{font-size:10.5px;color:var(--purple);margin-top:2px}
+.btn-add{padding:10px 18px;background:linear-gradient(135deg,var(--purple),var(--navy));color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;align-self:flex-end}
+.btn-add:hover{opacity:.88;transform:translateY(-1px)}
+.btn-update{padding:10px 18px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;align-self:flex-end}
+.btn-update:hover{opacity:.88;transform:translateY(-1px)}
+.btn-cancel{padding:10px 15px;background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;align-self:flex-end}
+.btn-cancel:hover{background:var(--light-bg)}
+.edit-bar{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.4);border-radius:8px;padding:9px 13px;font-size:12.5px;color:var(--gold2);font-weight:500;margin-bottom:12px;display:none}
+.edit-bar.show{display:block}
+
+/* TABLE */
+.data-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.data-tbl th{background:var(--light-bg);padding:9px 13px;text-align:left;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);border-bottom:1px solid var(--border)}
+.data-tbl td{padding:9px 13px;border-bottom:1px solid #f0f4f8;color:var(--text);vertical-align:middle}
+.data-tbl tr:last-child td{border-bottom:none}
+.data-tbl tr:hover td{background:#faf8ff}
+.t-av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--off-white);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--purple);cursor:pointer;overflow:hidden;transition:transform .15s}
+.t-av:hover{transform:scale(1.1)}
+.t-av img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.btn-e{background:none;border:1px solid var(--border);color:var(--purple);padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer;transition:all .2s;margin-right:4px}
+.btn-e:hover{background:#f3e8ff;border-color:#c4b5fd}
+.btn-d{background:none;border:1px solid #fecaca;color:var(--red);padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer;transition:all .2s}
+.btn-d:hover{background:#fff0f0}
+.empty-msg{text-align:center;padding:26px;color:var(--muted);font-size:12.5px;font-style:italic}
+
+/* GALLERY GRID */
+.gal-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.ga-item{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--light-bg);border:1px solid var(--border)}
+.ga-item img{width:100%;height:100%;object-fit:cover}
+.ga-del{position:absolute;top:5px;right:5px;background:rgba(217,79,79,.9);border:none;color:white;width:22px;height:22px;border-radius:50%;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.ga-del:hover{background:var(--red)}
+.ga-cap{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:white;font-size:9.5px;padding:3px 6px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+
+/* EVENTS */
+.ev-list{display:flex;flex-direction:column;gap:9px}
+.ev-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:white;border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;box-shadow:0 2px 7px rgba(0,0,0,.05)}
+.ev-info{flex:1}
+.ev-title-text{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.ev-meta-text{font-size:11px;color:var(--muted)}
+.ev-actions{display:flex;gap:5px;flex-shrink:0}
+
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.settings-card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.settings-card h4{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.cf-g{margin-bottom:12px}
+.cf-g label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.settings-save{padding:10px 22px;background:linear-gradient(135deg,var(--purple),var(--navy));color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;margin-top:4px}
+.settings-save:hover{opacity:.88;transform:translateY(-1px)}
+.logo-preview-box{width:80px;height:80px;border-radius:10px;overflow:hidden;border:2px solid var(--border);background:white;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.logo-preview-box img{width:100%;height:100%;object-fit:contain}
+
+/* STORAGE BAR */
+.storage-bar-wrap{background:var(--light-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.storage-bar-label{font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
+.storage-bar-track{height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.storage-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:4px;transition:width .4s}
+.storage-bar-fill.warn{background:linear-gradient(90deg,var(--gold2),var(--red))}
+
+/* PERSON MODAL */
+.pm-overlay{position:fixed;inset:0;z-index:300;background:rgba(5,12,24,.9);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s;pointer-events:none}
+.pm-overlay.open{opacity:1;pointer-events:all}
+.pm-overlay.hidden{display:none!important}
+.pm-box{background:white;border-radius:20px;overflow:hidden;width:100%;max-width:350px;box-shadow:0 32px 80px rgba(0,0,0,.55);transform:scale(.9);transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .25s;opacity:0}
+.pm-overlay.open .pm-box{transform:scale(1);opacity:1}
+.pm-top{background:linear-gradient(160deg,#0d1f35,#1a3a5c);padding:26px 18px;text-align:center}
+.pm-av{width:96px;height:96px;border-radius:50%;margin:0 auto 11px;border:3px solid rgba(255,255,255,.2);background:linear-gradient(135deg,var(--purple),var(--navy));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pm-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pm-init{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:white}
+.pm-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:white}
+.pm-role{font-size:12px;color:rgba(255,255,255,.6);margin-top:3px}
+.pm-body-inner{padding:16px 18px}
+.pm-detail{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.pm-close-btn{display:block;width:100%;padding:11px;background:linear-gradient(135deg,var(--purple),var(--navy));color:white;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:12px;transition:opacity .2s}
+.pm-close-btn:hover{opacity:.88}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:white;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:999;transform:translateY(70px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* FOOTER */
+.a-footer{background:var(--darker);padding:14px 20px;text-align:center;position:relative;z-index:1}
+.a-footer .ft-brand{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.88)}
+.a-footer .ft-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+.a-footer .ft-wa{font-size:11px;color:rgba(245,166,35,.75);margin-top:3px}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#f0f4f8}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+@media(max-width:680px){.f-row{flex-direction:column}.settings-grid{grid-template-columns:1fr}.btn-add,.btn-update,.btn-cancel{align-self:stretch}}
+
+.upload-progress{margin-top:6px;display:none}
+.upload-progress.show{display:block}
+.up-prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.up-prog-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:3px;transition:width .3s;width:0%}
+.up-prog-label{font-size:10.5px;color:var(--muted);margin-top:3px}
+.img-popup-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.97);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;opacity:0;transition:opacity .25s;pointer-events:none;padding:20px}
+.img-popup-overlay.open{opacity:1;pointer-events:all}
+.img-popup-overlay.hidden{display:none!important}
+.img-popup-img{max-width:min(750px,92vw);max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 0 80px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.22,1,.36,1);transform:scale(.9)}
+.img-popup-overlay.open .img-popup-img{transform:scale(1)}
+.img-popup-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:white;text-align:center}
+.img-popup-role{font-size:13px;color:rgba(255,255,255,.55);text-align:center}
+.img-popup-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:white;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.img-popup-close:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.pm-av{cursor:pointer}
+</style>
+</head>
+<body>
+<!-- FULLSCREEN IMAGE POPUP -->
+<div class="img-popup-overlay hidden" id="imgPopupOverlay" onclick="closeImgPopupOut(event)">
+  <button class="img-popup-close" onclick="closeImgPopup()">&#10005;</button>
+  <img class="img-popup-img" id="imgPopupImg" src="" alt=""/>
+  <div class="img-popup-name" id="imgPopupName"></div>
+  <div class="img-popup-role" id="imgPopupRole"></div>
+</div>
+
+
+<!-- PERSON MODAL -->
+<div class="pm-overlay hidden" id="pmOverlay" onclick="closePMOut(event)">
+  <div class="pm-box">
+    <div class="pm-top">
+      <div class="pm-av" id="pmAv" onclick="openImgFromPM()" title="Click to view full image"><span class="pm-init" id="pmInit"></span></div>
+      <div class="pm-name" id="pmName"></div>
+      <div class="pm-role" id="pmRole"></div>
+    </div>
+    <div class="pm-body-inner">
+      <div class="pm-detail" id="pmDetail"></div>
+      <button class="pm-close-btn" onclick="closePM()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LOCK -->
+<div class="lock" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-logo">
+      <img id="lockLogoImg" src="" alt="School Logo"/>
+    </div>
+    <h2>Admin Panel Access</h2>
+    <p>Enter the administrator security code to access the school management panel.</p>
+    <input type="password" class="lock-inp" id="lockInp" maxlength="10" placeholder="- - - -" autocomplete="off"/>
+    <div class="lock-err" id="lockErr"></div>
+    <button class="lock-btn" onclick="verifyLock()">Unlock Admin Panel</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-wrap" id="adminWrap">
+
+  <header class="a-header">
+    <div class="a-hdr-l">
+      <div class="a-logo"><img id="headerLogoImg" src="" alt="Logo"/></div>
+      <div class="a-hdr-title">
+        <div class="en">Admin Panel &mdash; School Management</div>
+        <div class="ar">مدرسة جواهر الهداية الإسلامية للتعليم العربي والإسلامي</div>
+      </div>
+    </div>
+    <div class="a-hdr-r">
+      <!-- FIX: Use correct relative path that works on Netlify -->
+      <a href="index.html" target="_blank" class="hdr-link" style="background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:600">Visit Main Site</a>
+      <button class="hdr-link" onclick="lockAdmin()">Lock</button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="tab active" data-tab="teachers">Teachers</div>
+    <div class="tab" data-tab="formal">Formal Students</div>
+    <div class="tab" data-tab="recent">Recent Students</div>
+    <div class="tab" data-tab="results">WAEC Results</div>
+    <div class="tab" data-tab="gallery">Gallery</div>
+    <div class="tab" data-tab="hostel">Hostel</div>
+    <div class="tab" data-tab="events">Events</div>
+    <div class="tab" data-tab="settings">Settings</div>
+  </nav>
+
+  <main class="a-main">
+
+    <!-- TEACHERS -->
+    <div class="sec-page active" id="tab-teachers">
+      <div class="pg-hdr"><h2>Teachers Management</h2><p>Add, edit and remove teachers. All changes reflect instantly on the main site.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3 id="tTitle">Add New Teacher</h3></div>
+        <div class="a-card-body">
+          <div class="edit-bar" id="tEditBar">Editing teacher — update fields then click Update</div>
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" class="f-inp" id="tName" placeholder="Teacher full name"/></div>
+            <div class="f-group"><label>Role / Subject</label><input type="text" class="f-inp" id="tRole" placeholder="e.g. Quran, Arabic, Fiqh"/></div>
+            <div class="f-group"><label>WhatsApp (optional)</label><input type="text" class="f-inp" id="tWa" placeholder="e.g. 0803 686 3470"/></div>
+            <div class="f-group"><label>Photo (optional)</label>
+              <div class="upload-zone"><input type="file" id="tImg" accept="image/*" onchange="onImgSelect('tImg','tPrev','tFname')"/>
+              <img class="up-prev hidden" id="tPrev" src="" alt=""/>
+              <div class="up-hint"><strong>Click to upload</strong><div class="up-fname" id="tFname"></div>
+              <div class="upload-progress" id="tProg"><div class="up-prog-bar"><div class="up-prog-fill" id="tProgFill"></div></div><div class="up-prog-label" id="tProgLabel">Uploading...</div></div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+            <button class="btn-add" id="tAddBtn" onclick="addTeacher()">Add Teacher</button>
+            <button class="btn-update" id="tUpdBtn" onclick="updateTeacher()" style="display:none">Update Teacher</button>
+            <button class="btn-cancel" id="tCancelBtn" onclick="cancelEditT()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Teachers List</h3><span class="badge" id="tBadge">0 teachers</span></div>
+        <div class="a-card-body" style="padding:0"><div id="tTable"><div class="empty-msg">No teachers yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- FORMAL STUDENTS -->
+    <div class="sec-page" id="tab-formal">
+      <div class="pg-hdr"><h2>Formal Students</h2><p>Manage formally enrolled students.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3 id="fTitle">Add Formal Student</h3></div>
+        <div class="a-card-body">
+          <div class="edit-bar" id="fEditBar">Editing student — update fields then click Update</div>
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" class="f-inp" id="fName" placeholder="Student full name"/></div>
+            <div class="f-group"><label>Enrolment Year</label><input type="text" class="f-inp" id="fYear" placeholder="e.g. 2025"/></div>
+            <div class="f-group"><label>Level / Class</label>
+              <select class="f-inp" id="fLevel">
+                <option value="">-- Select Level --</option>
+                <option>Level 1</option><option>Level 2</option><option>Level 3</option>
+                <option>Level 4</option><option>Level 5</option><option>Graduate</option>
+              </select>
+            </div>
+            <div class="f-group"><label>Photo (optional)</label>
+              <div class="upload-zone"><input type="file" id="fImg" accept="image/*" onchange="onImgSelect('fImg','fPrev','fFname')"/>
+              <img class="up-prev hidden" id="fPrev" src="" alt=""/>
+              <div class="up-hint"><strong>Click to upload</strong><div class="up-fname" id="fFname"></div>
+              <div class="upload-progress" id="fProg"><div class="up-prog-bar"><div class="up-prog-fill" id="fProgFill"></div></div><div class="up-prog-label" id="fProgLabel">Uploading...</div></div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+            <button class="btn-add" id="fAddBtn" onclick="addFormal()">Add Student</button>
+            <button class="btn-update" id="fUpdBtn" onclick="updateFormal()" style="display:none">Update Student</button>
+            <button class="btn-cancel" id="fCancelBtn" onclick="cancelEditF()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Formal Students List</h3><span class="badge" id="fBadge">0 students</span></div>
+        <div class="a-card-body" style="padding:0"><div id="fTable"><div class="empty-msg">No formal students yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- RECENT STUDENTS -->
+    <div class="sec-page" id="tab-recent">
+      <div class="pg-hdr"><h2>Recent Students</h2><p>Assign students to a class — they appear grouped by class on the main site.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3 id="rTitle">Add Recent Student</h3></div>
+        <div class="a-card-body">
+          <div class="edit-bar" id="rEditBar">Editing student — update fields then click Update</div>
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" class="f-inp" id="rName" placeholder="Student full name"/></div>
+            <div class="f-group"><label>Enrolment Year</label><input type="text" class="f-inp" id="rYear" placeholder="e.g. 2025"/></div>
+            <div class="f-group" style="min-width:210px"><label>Class</label>
+              <select class="f-inp" id="rClass">
+                <option value="">-- Select Class --</option>
+                <option value="nursery">Nursery</option><option value="kg">Kindergarten</option>
+                <option value="p1">Primary 1</option><option value="p2c">Primary 2</option>
+                <option value="p3c">Primary 3</option><option value="p4c">Primary 4</option>
+                <option value="p5">Primary 5</option><option value="p6">Primary 6</option>
+                <option value="jss1">JSS1</option><option value="jss2">JSS2</option>
+                <option value="jss3">JSS3</option><option value="jss4">JSS4</option>
+                <option value="ss1">SS1</option><option value="ss2">SS2</option><option value="ss3">SS3</option>
+              </select>
+            </div>
+            <div class="f-group"><label>Photo (optional)</label>
+              <div class="upload-zone"><input type="file" id="rImg" accept="image/*" onchange="onImgSelect('rImg','rPrev','rFname')"/>
+              <img class="up-prev hidden" id="rPrev" src="" alt=""/>
+              <div class="up-hint"><strong>Click to upload</strong><div class="up-fname" id="rFname"></div>
+              <div class="upload-progress" id="rProg"><div class="up-prog-bar"><div class="up-prog-fill" id="rProgFill"></div></div><div class="up-prog-label" id="rProgLabel">Uploading...</div></div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+            <button class="btn-add" id="rAddBtn" onclick="addRecent()">Add Student</button>
+            <button class="btn-update" id="rUpdBtn" onclick="updateRecent()" style="display:none">Update Student</button>
+            <button class="btn-cancel" id="rCancelBtn" onclick="cancelEditR()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Recent Students List</h3><span class="badge" id="rBadge">0 students</span></div>
+        <div class="a-card-body" style="padding:0"><div id="rTable"><div class="empty-msg">No recent students yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- WAEC RESULTS -->
+    <div class="sec-page" id="tab-results">
+      <div class="pg-hdr"><h2>WAEC Results Management</h2><p>Add student WAEC results with photos. They display on the main site results slider.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3 id="resTitle">Add WAEC Result</h3></div>
+        <div class="a-card-body">
+          <div class="edit-bar" id="resEditBar">Editing result — update fields then click Update</div>
+          <div class="f-row">
+            <div class="f-group"><label>Student Full Name</label><input type="text" class="f-inp" id="resName" placeholder="e.g. Abolarin Widad Oluwabukola"/></div>
+            <div class="f-group"><label>Student Photo (optional)</label>
+              <div class="upload-zone"><input type="file" id="resImg" accept="image/*" onchange="onImgSelect('resImg','resPrev','resFname')"/>
+              <img class="up-prev hidden" id="resPrev" src="" alt=""/>
+              <div class="up-hint"><strong>Click to upload photo</strong><div class="up-fname" id="resFname"></div>
+              <div class="upload-progress" id="resProg"><div class="up-prog-bar"><div class="up-prog-fill" id="resProgFill"></div></div><div class="up-prog-label" id="resProgLabel">Uploading...</div></div></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label class="f-group" style="display:block;margin-bottom:8px"><span style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Grades (one per line: Subject:Grade e.g. Mathematics:A1)</span></label>
+            <textarea class="f-inp" id="resGrades" rows="6" placeholder="Mathematics:A1&#10;Biology:A1&#10;Commerce:A1&#10;Accounting:A1&#10;Islamic Studies:A1&#10;Civic Education:B2&#10;Economics:B3"></textarea>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">Format each line as: Subject Name:Grade (e.g. Mathematics:A1)</div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+            <button class="btn-add" id="resAddBtn" onclick="addResult()">Add Result</button>
+            <button class="btn-update" id="resUpdBtn" onclick="updateResult()" style="display:none">Update Result</button>
+            <button class="btn-cancel" id="resCancelBtn" onclick="cancelEditRes()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>WAEC Results List</h3><span class="badge" id="resBadge">0 results</span></div>
+        <div class="a-card-body" style="padding:0"><div id="resTable"><div class="empty-msg">No results added yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="sec-page" id="tab-gallery">
+      <div class="pg-hdr"><h2>Gallery Management</h2><p>Upload images for the school gallery. Click any image on the main site to view it full size.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Upload Gallery Image</h3></div>
+        <div class="a-card-body">
+          <div class="f-row">
+            <div class="f-group" style="max-width:300px">
+              <label>Image</label>
+              <div class="upload-zone" style="min-height:76px">
+                <input type="file" id="galImg" accept="image/*" onchange="onImgSelect('galImg','galPrev','galFname')"/>
+                <img class="up-prev hidden" id="galPrev" src="" alt="" style="width:58px;height:58px;border-radius:8px;object-fit:cover"/>
+                <div class="up-hint"><strong>Click to select image</strong><div class="up-fname" id="galFname"></div>
+              <div class="upload-progress" id="galProg"><div class="up-prog-bar"><div class="up-prog-fill" id="galProgFill"></div></div><div class="up-prog-label" id="galProgLabel">Uploading...</div></div></div>
+              </div>
+            </div>
+            <div class="f-group"><label>Caption (optional)</label><input type="text" class="f-inp" id="galCaption" placeholder="e.g. Students during activities"/></div>
+          </div>
+          <div style="margin-top:13px"><button class="btn-add" onclick="addGalleryImg()">Add to Gallery</button></div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Gallery Images</h3><span class="badge" id="galBadge">0 images</span></div>
+        <div class="a-card-body"><div class="gal-admin-grid" id="galGrid"><div class="empty-msg" style="grid-column:1/-1">No gallery images yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- HOSTEL -->
+    <div class="sec-page" id="tab-hostel">
+      <div class="pg-hdr"><h2>Hostel Section</h2><p>Upload hostel images that display in the Hostel section on the main site.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Upload Hostel Image</h3></div>
+        <div class="a-card-body">
+          <div class="f-row">
+            <div class="f-group" style="max-width:300px">
+              <label>Hostel Image</label>
+              <div class="upload-zone" style="min-height:76px">
+                <input type="file" id="hostelImg" accept="image/*" onchange="onImgSelect('hostelImg','hostelPrev','hostelFname')"/>
+                <img class="up-prev hidden" id="hostelPrev" src="" alt="" style="width:58px;height:58px;border-radius:8px;object-fit:cover"/>
+                <div class="up-hint"><strong>Click to select image</strong><div class="up-fname" id="hostelFname"></div>
+              <div class="upload-progress" id="hostelProg"><div class="up-prog-bar"><div class="up-prog-fill" id="hostelProgFill"></div></div><div class="up-prog-label" id="hostelProgLabel">Uploading...</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:13px"><button class="btn-add" onclick="addHostelImg()">Add Hostel Image</button></div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Hostel Images</h3><span class="badge" id="hostelBadge">0 images</span></div>
+        <div class="a-card-body"><div class="gal-admin-grid" id="hostelGrid"><div class="empty-msg" style="grid-column:1/-1">No hostel images yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="sec-page" id="tab-events">
+      <div class="pg-hdr"><h2>Events Management</h2><p>Manage upcoming and recent school events.</p></div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3 id="evTitle">Add Event</h3></div>
+        <div class="a-card-body">
+          <div class="edit-bar" id="evEditBar">Editing event — update fields then click Update</div>
+          <div class="f-row">
+            <div class="f-group"><label>Event Title</label><input type="text" class="f-inp" id="evTitleInp" placeholder="e.g. Third Term Begins"/></div>
+            <div class="f-group"><label>Date</label><input type="date" class="f-inp" id="evDate"/></div>
+            <div class="f-group"><label>Time</label><input type="text" class="f-inp" id="evTime" placeholder="e.g. 10:00am"/></div>
+            <div class="f-group"><label>Badge (optional)</label><input type="text" class="f-inp" id="evBadge" placeholder="e.g. Upcoming, Exam"/></div>
+          </div>
+          <div class="f-group" style="margin-top:11px"><label>Description</label><textarea class="f-inp" id="evDesc" placeholder="Event details..."></textarea></div>
+          <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
+            <button class="btn-add" id="evAddBtn" onclick="addEvent()">Add Event</button>
+            <button class="btn-update" id="evUpdBtn" onclick="updateEvent()" style="display:none">Update Event</button>
+            <button class="btn-cancel" id="evCancelBtn" onclick="cancelEditEv()" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-hdr"><h3>Events List</h3><span class="badge" id="evBadgeCount">0 events</span></div>
+        <div class="a-card-body"><div class="ev-list" id="evList"><div class="empty-msg">No events yet.</div></div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="sec-page" id="tab-settings">
+      <div class="pg-hdr"><h2>Site Settings</h2><p>Update contact details, social links, and the school logo. Changes appear on the main site immediately.</p></div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h4>School Logo</h4>
+          <div class="logo-preview-box"><img id="logoPreviewAdmin" src="" alt="Current Logo"/></div>
+          <div class="f-group" style="margin-bottom:12px"><label>Upload New Logo</label>
+            <div class="upload-zone"><input type="file" id="logoFile" accept="image/*" onchange="onImgSelect('logoFile','logoPrev2','logoFname2')"/>
+            <img class="up-prev hidden" id="logoPrev2" src="" alt="" style="width:44px;height:44px;border-radius:8px"/>
+            <div class="up-hint"><strong>Select new logo image</strong><div class="up-fname" id="logoFname2"></div>
+              <div class="upload-progress" id="logoProg"><div class="up-prog-bar"><div class="up-prog-fill" id="logoProgFill"></div></div><div class="up-prog-label" id="logoProgLabel">Uploading...</div></div></div></div>
+          </div>
+          <button class="settings-save" onclick="saveLogo()">Save Logo</button>
+        </div>
+        <div class="settings-card">
+          <h4>Contact Information</h4>
+          <div class="cf-g"><label>Phone Number</label><input type="tel" class="f-inp" id="sPhone" placeholder="e.g. 0703 630 8851"/></div>
+          <div class="cf-g"><label>WhatsApp Number</label><input type="tel" class="f-inp" id="sWa" placeholder="e.g. 0803 686 3470"/></div>
+          <div class="cf-g"><label>Email Address</label><input type="email" class="f-inp" id="sEmail" placeholder="e.g. jawahirulhidayatul@gmail.com"/></div>
+          <div class="cf-g"><label>Physical Address</label><input type="text" class="f-inp" id="sAddr" placeholder="Street address"/></div>
+          <button class="settings-save" onclick="saveContact()">Save Contact Info</button>
+        </div>
+        <div class="settings-card">
+          <h4>Social Media Links</h4>
+          <div class="cf-g"><label>Facebook URL</label><input type="url" class="f-inp" id="sFb" placeholder="https://facebook.com/..."/></div>
+          <div class="cf-g"><label>Twitter / X URL</label><input type="url" class="f-inp" id="sTw" placeholder="https://twitter.com/..."/></div>
+          <div class="cf-g"><label>Instagram URL</label><input type="url" class="f-inp" id="sIg" placeholder="https://instagram.com/..."/></div>
+          <button class="settings-save" onclick="saveSocial()">Save Social Links</button>
+        </div>
+        <div class="settings-card">
+          <h4>Dashboard Summary</h4>
+          <!-- Storage usage bar -->
+          <div class="storage-bar-wrap" id="storageBarWrap">
+            <div class="storage-bar-label"><span>localStorage Used</span><span id="storageUsedLabel">0 KB / 5 MB</span></div>
+            <div class="storage-bar-track"><div class="storage-bar-fill" id="storageBarFill" style="width:0%"></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px" id="dashSummary"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="a-footer">
+    <div class="ft-brand">Eny_wise</div>
+    <div class="ft-sub">Web and App Design</div>
+    <div class="ft-wa">WhatsApp: 090 2521 3498</div>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================
+   CLOUDINARY CONFIG
+   ========================================================== */
+var CLOUD_NAME = 'dad5sv0ki';
+var UPLOAD_PRESET = 'school_upload';
+var CLOUD_URL = 'https://api.cloudinary.com/v1_1/' + CLOUD_NAME + '/image/upload';
+
+var _pendFiles = Object.create(null);
+
+function uploadToCloudinary(file, wrapId, fillId, lblId) {
+  return new Promise(function(resolve) {
+    var pw = wrapId ? document.getElementById(wrapId) : null;
+    var pf = fillId ? document.getElementById(fillId) : null;
+    var pl = lblId  ? document.getElementById(lblId)  : null;
+    if (pw) pw.classList.add('show');
+    if (pl) pl.textContent = 'Uploading...';
+    var fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', UPLOAD_PRESET);
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', CLOUD_URL, true);
+    xhr.upload.onprogress = function(e) {
+      if (e.lengthComputable) {
+        var pct = Math.round((e.loaded / e.total) * 100);
+        if (pf) pf.style.width = pct + '%';
+        if (pl) pl.textContent = 'Uploading ' + pct + '%...';
+      }
+    };
+    xhr.onload = function() {
+      if (pw) pw.classList.remove('show');
+      if (xhr.status === 200) {
+        try { resolve(JSON.parse(xhr.responseText).secure_url || null); }
+        catch(e) { resolve(null); }
+      } else { showToast('Upload failed. Check connection.'); resolve(null); }
+    };
+    xhr.onerror = function() {
+      if (pw) pw.classList.remove('show');
+      showToast('Upload error. Please try again.');
+      resolve(null);
+    };
+    xhr.send(fd);
+  });
+}
+
+/* ==========================================================
+   STORAGE HELPERS (metadata only — no base64 images)
+   ========================================================== */
+function getMeta(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(e) { return []; } }
+function setMeta(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); notifyChange(k); }
+  catch(e) { showToast('Storage error saving data.'); }
+}
+function getItem(k) { return localStorage.getItem(k) || null; }
+function setItem(k, v) { try { localStorage.setItem(k, v); notifyChange(k); } catch(e) {} }
+
+var _bc = null;
+try { _bc = new BroadcastChannel('sch_admin_update'); } catch(e) {}
+function notifyChange(key) {
+  // BroadcastChannel for same-tab sync
+  try { if (_bc) _bc.postMessage({ type: 'update', key: key }); } catch(e) {}
+  // localStorage timestamp triggers storage event in other tabs on Netlify
+  try { localStorage.setItem('sch_sync_ts', Date.now() + '|' + key); } catch(e) {}
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getImgSrc(item) {
+  if (!item) return null;
+  if (item.imgUrl) return item.imgUrl;
+  if (item.imgKey) return getItem(item.imgKey) || null;
+  return null;
+}
+
+function updateStorageBar() {
+  var el = document.getElementById('storageUsedLabel');
+  var fill = document.getElementById('storageBarFill');
+  if (el) el.textContent = 'Cloudinary (unlimited images)';
+  if (fill) { fill.style.width = '5%'; fill.classList.remove('warn'); }
+}
+
+function onImgSelect(inpId, prevId, hintId) {
+  var file = document.getElementById(inpId).files[0];
+  if (!file) return;
+  _pendFiles[inpId] = file;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var p = document.getElementById(prevId);
+    if (p) { p.src = e.target.result; p.classList.remove('hidden'); }
+    var h = document.getElementById(hintId);
+    if (h) h.textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImg(inpId, prevId, hintId) {
+  document.getElementById(inpId).value = '';
+  var p = document.getElementById(prevId);
+  if (p) { p.src = ''; p.classList.add('hidden'); }
+  var h = document.getElementById(hintId);
+  if (h) h.textContent = '';
+  delete _pendFiles[inpId];
+}
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+function loadLogoAdmin() {
+  var src = getItem('sch_logo_b64') || '';
+  ['headerLogoImg','lockLogoImg','logoPreviewAdmin'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && src) el.src = src;
+  });
+}
+function saveLogo() {
+  var file = _pendFiles['logoFile'];
+  if (!file) { showToast('Please select a logo image first.'); return; }
+  showToast('Uploading logo...');
+  uploadToCloudinary(file, 'logoProg', 'logoProgFill', 'logoProgLabel').then(function(url) {
+    if (!url) { showToast('Logo upload failed.'); return; }
+    setItem('sch_logo_b64', url);
+    var el = document.getElementById('logoPreviewAdmin'); if (el) el.src = url;
+    var h  = document.getElementById('headerLogoImg');   if (h)  h.src  = url;
+    clearImg('logoFile','logoPrev2','logoFname2');
+    showToast('Logo updated successfully.');
+  });
+}
+
+/* ==========================================================
+   LOCK
+   ========================================================== */
+var CODE = '2026';
+document.addEventListener('DOMContentLoaded', function() {
+  var inp = document.getElementById('lockInp');
+  if (inp) inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') verifyLock(); });
+});
+function verifyLock() {
+  var v = document.getElementById('lockInp').value.trim();
+  if (v === CODE) {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('adminWrap').style.display  = 'flex';
+    initAdmin();
+  } else {
+    var inp = document.getElementById('lockInp');
+    inp.classList.add('err');
+    document.getElementById('lockErr').textContent = 'Incorrect code. Access denied.';
+    inp.value = '';
+    setTimeout(function() { inp.classList.remove('err'); }, 400);
+  }
+}
+function lockAdmin() {
+  document.getElementById('adminWrap').style.display  = 'none';
+  document.getElementById('lockScreen').style.display = 'flex';
+  document.getElementById('lockInp').value = '';
+  document.getElementById('lockErr').textContent = '';
+}
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+var _toastTimer;
+function showToast(m) {
+  var t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3200);
+}
+
+/* ==========================================================
+   FULLSCREEN IMAGE POPUP
+   ========================================================== */
+function openImgPopup(src, name, role) {
+  if (!src) return;
+  document.getElementById('imgPopupImg').src = src;
+  document.getElementById('imgPopupName').textContent = name || '';
+  document.getElementById('imgPopupRole').textContent = role || '';
+  var ov = document.getElementById('imgPopupOverlay');
+  ov.classList.remove('hidden');
+  requestAnimationFrame(function() { ov.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+}
+function closeImgPopup() {
+  var ov = document.getElementById('imgPopupOverlay');
+  ov.classList.remove('open');
+  setTimeout(function() { ov.classList.add('hidden'); }, 280);
+  document.body.style.overflow = '';
+}
+function closeImgPopupOut(e) {
+  if (e.target === document.getElementById('imgPopupOverlay')) closeImgPopup();
+}
+function openImgFromPM() {
+  var av   = document.getElementById('pmAv');
+  var img  = av ? av.querySelector('img') : null;
+  var name = document.getElementById('pmName');
+  var role = document.getElementById('pmRole');
+  if (img && img.src) openImgPopup(img.src, name ? name.textContent : '', role ? role.textContent : '');
+}
+
+/* ==========================================================
+   PERSON MODAL
+   ========================================================== */
+var _reg = Object.create(null); var _ri = 0;
+function reg(p) { var k = 'r' + (++_ri); _reg[k] = p; return k; }
+function byKey(k) { return _reg[k] || null; }
+
+function openPM(k) {
+  var p = byKey(k); if (!p) return;
+  var ov = document.getElementById('pmOverlay');
+  var av = document.getElementById('pmAv');
+  av.innerHTML = '<span class="pm-init">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>';
+  var src = getImgSrc(p);
+  if (src) {
+    var img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+    av.innerHTML = ''; av.appendChild(img);
+  }
+  document.getElementById('pmName').textContent   = p.name  || '';
+  document.getElementById('pmRole').textContent   = p.role  || p.level || '';
+  document.getElementById('pmDetail').textContent = p.date  ? 'Year: ' + p.date : p.classId ? 'Class: ' + p.classId : '';
+  ov.classList.remove('hidden');
+  requestAnimationFrame(function() { ov.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+}
+function closePM() {
+  var ov = document.getElementById('pmOverlay');
+  ov.classList.remove('open');
+  setTimeout(function() { ov.classList.add('hidden'); }, 280);
+  document.body.style.overflow = '';
+}
+function closePMOut(e) { if (e.target === document.getElementById('pmOverlay')) closePM(); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closePM(); closeImgPopup(); }
+});
+
+/* ==========================================================
+   AVATAR BUILDER — avoids quote-in-quote issues
+   ========================================================== */
+function makeAv(src, key, initial) {
+  var div = document.createElement('div');
+  div.className = 'tav-cell';
+  div.setAttribute('data-pmkey', key);
+  div.style.cssText = 'cursor:pointer';
+  div.onclick = function() { openPM(key); };
+  if (src) {
+    var img = document.createElement('img');
+    img.src = src; img.alt = ''; img.loading = 'lazy';
+    img.className = 'tav-img';
+    img.style.cssText = 'width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border)';
+    div.appendChild(img);
+  } else {
+    div.className += ' t-av';
+    div.textContent = initial;
+  }
+  return div.outerHTML;
+}
+function makeGalleryAv(src, key, initial) {
+  var d = document.createElement('div');
+  d.className = 't-av';
+  d.setAttribute('onclick', 'openPM(\'' + key + '\')');
+  if (src) {
+    var img = document.createElement('img');
+    img.src = src; img.alt = ''; img.loading = 'lazy';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+    d.appendChild(img);
+  } else {
+    d.textContent = initial;
+  }
+  return d.outerHTML;
+}
+
+/* ==========================================================
+   TEACHERS
+   ========================================================== */
+var tEditId = null;
+function addTeacher() {
+  var name = document.getElementById('tName').value.trim();
+  var role = document.getElementById('tRole').value.trim();
+  var wa   = document.getElementById('tWa').value.trim();
+  if (!name) { showToast('Please enter teacher name.'); return; }
+  function save(imgUrl) {
+    var list = getMeta('sch_teachers');
+    list.push({ id: Date.now(), name: name, role: role, whatsapp: wa, imgUrl: imgUrl || null });
+    setMeta('sch_teachers', list);
+    clearTForm(); renderTeachers(); showToast('Teacher added.');
+  }
+  var file = _pendFiles['tImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'tProg','tProgFill','tProgLabel').then(save); }
+  else save(null);
+}
+function updateTeacher() {
+  var name = document.getElementById('tName').value.trim();
+  var role = document.getElementById('tRole').value.trim();
+  var wa   = document.getElementById('tWa').value.trim();
+  if (!name) { showToast('Please enter teacher name.'); return; }
+  var list = getMeta('sch_teachers');
+  var idx  = list.findIndex(function(x) { return x.id === tEditId; });
+  var existing = idx > -1 ? list[idx].imgUrl : null;
+  function save(imgUrl) {
+    if (idx > -1) list[idx] = Object.assign({}, list[idx], { name: name, role: role, whatsapp: wa, imgUrl: imgUrl || existing });
+    setMeta('sch_teachers', list);
+    tEditId = null; setTMode(false); clearTForm(); renderTeachers(); showToast('Teacher updated.');
+  }
+  var file = _pendFiles['tImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'tProg','tProgFill','tProgLabel').then(save); }
+  else save(existing);
+}
+function editTeacher(id) {
+  var item = getMeta('sch_teachers').find(function(x) { return x.id === id; });
+  if (!item) return;
+  tEditId = id;
+  document.getElementById('tName').value = item.name     || '';
+  document.getElementById('tRole').value = item.role     || '';
+  document.getElementById('tWa').value   = item.whatsapp || '';
+  if (item.imgUrl) { var p = document.getElementById('tPrev'); p.src = item.imgUrl; p.classList.remove('hidden'); }
+  setTMode(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function deleteTeacher(id) {
+  if (!confirm('Delete this teacher?')) return;
+  setMeta('sch_teachers', getMeta('sch_teachers').filter(function(x) { return x.id !== id; }));
+  if (tEditId === id) { tEditId = null; setTMode(false); clearTForm(); }
+  renderTeachers(); showToast('Teacher deleted.');
+}
+function cancelEditT() { tEditId = null; setTMode(false); clearTForm(); }
+function clearTForm() {
+  ['tName','tRole','tWa'].forEach(function(id) { document.getElementById(id).value = ''; });
+  clearImg('tImg','tPrev','tFname');
+}
+function setTMode(edit) {
+  document.getElementById('tTitle').textContent = edit ? 'Edit Teacher' : 'Add New Teacher';
+  document.getElementById('tEditBar').classList.toggle('show', edit);
+  document.getElementById('tAddBtn').style.display  = edit ? 'none' : '';
+  document.getElementById('tUpdBtn').style.display  = edit ? ''     : 'none';
+  document.getElementById('tCancelBtn').style.display = edit ? '' : 'none';
+}
+function renderTeachers() {
+  var list = getMeta('sch_teachers');
+  document.getElementById('tBadge').textContent = list.length + ' teacher' + (list.length !== 1 ? 's' : '');
+  var wrap = document.getElementById('tTable');
+  if (!list.length) { wrap.innerHTML = '<div class="empty-msg">No teachers added yet.</div>'; return; }
+  var tbody = document.createElement('tbody');
+  list.forEach(function(t) {
+    var k   = reg(t);
+    var src = getImgSrc(t);
+    var tr  = document.createElement('tr');
+    var avDiv = document.createElement('div');
+    avDiv.className = 't-av';
+    avDiv.style.cursor = 'pointer';
+    avDiv.onclick = function() { openPM(k); };
+    if (src) {
+      var img = document.createElement('img');
+      img.src = src; img.alt = ''; img.loading = 'lazy';
+      img.style.cssText = 'width:34px;height:34px;border-radius:50%;object-fit:cover';
+      avDiv.appendChild(img);
+    } else {
+      avDiv.textContent = (t.name || '?').charAt(0).toUpperCase();
+    }
+    var td1 = document.createElement('td'); td1.appendChild(avDiv);
+    var td2 = document.createElement('td'); td2.innerHTML = '<strong>' + esc(t.name) + '</strong>';
+    var td3 = document.createElement('td'); td3.textContent = t.role     || '—';
+    var td4 = document.createElement('td'); td4.textContent = t.whatsapp || '—';
+    var td5 = document.createElement('td');
+    var btnE = document.createElement('button'); btnE.className = 'btn-e'; btnE.textContent = 'Edit';
+    btnE.onclick = function() { editTeacher(t.id); };
+    var btnD = document.createElement('button'); btnD.className = 'btn-d'; btnD.textContent = 'Delete';
+    btnD.onclick = function() { deleteTeacher(t.id); };
+    td5.appendChild(btnE); td5.appendChild(btnD);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+    tbody.appendChild(tr);
+  });
+  var tbl = document.createElement('table'); tbl.className = 'data-tbl';
+  tbl.innerHTML = '<thead><tr><th>Photo</th><th>Name</th><th>Role</th><th>WhatsApp</th><th>Actions</th></tr></thead>';
+  tbl.appendChild(tbody);
+  wrap.innerHTML = ''; wrap.appendChild(tbl);
+}
+
+/* ==========================================================
+   FORMAL STUDENTS
+   ========================================================== */
+var fEditId = null;
+function addFormal() {
+  var name  = document.getElementById('fName').value.trim();
+  var year  = document.getElementById('fYear').value.trim();
+  var level = document.getElementById('fLevel').value;
+  if (!name) { showToast('Please enter student name.'); return; }
+  function save(imgUrl) {
+    var list = getMeta('sch_formal');
+    list.push({ id: Date.now(), name: name, date: year, level: level, imgUrl: imgUrl || null });
+    setMeta('sch_formal', list);
+    clearFForm(); renderFormal(); showToast('Formal student added.');
+  }
+  var file = _pendFiles['fImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'fProg','fProgFill','fProgLabel').then(save); }
+  else save(null);
+}
+function updateFormal() {
+  var name  = document.getElementById('fName').value.trim();
+  var year  = document.getElementById('fYear').value.trim();
+  var level = document.getElementById('fLevel').value;
+  if (!name) { showToast('Please enter student name.'); return; }
+  var list = getMeta('sch_formal');
+  var idx  = list.findIndex(function(x) { return x.id === fEditId; });
+  var existing = idx > -1 ? list[idx].imgUrl : null;
+  function save(imgUrl) {
+    if (idx > -1) list[idx] = Object.assign({}, list[idx], { name: name, date: year, level: level, imgUrl: imgUrl || existing });
+    setMeta('sch_formal', list);
+    fEditId = null; setFMode(false); clearFForm(); renderFormal(); showToast('Student updated.');
+  }
+  var file = _pendFiles['fImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'fProg','fProgFill','fProgLabel').then(save); }
+  else save(existing);
+}
+function editFormal(id) {
+  var item = getMeta('sch_formal').find(function(x) { return x.id === id; });
+  if (!item) return;
+  fEditId = id;
+  document.getElementById('fName').value  = item.name  || '';
+  document.getElementById('fYear').value  = item.date  || '';
+  document.getElementById('fLevel').value = item.level || '';
+  if (item.imgUrl) { var p = document.getElementById('fPrev'); p.src = item.imgUrl; p.classList.remove('hidden'); }
+  setFMode(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function deleteFormal(id) {
+  if (!confirm('Delete this student?')) return;
+  setMeta('sch_formal', getMeta('sch_formal').filter(function(x) { return x.id !== id; }));
+  if (fEditId === id) { fEditId = null; setFMode(false); clearFForm(); }
+  renderFormal(); showToast('Student deleted.');
+}
+function cancelEditF() { fEditId = null; setFMode(false); clearFForm(); }
+function clearFForm() {
+  ['fName','fYear'].forEach(function(id) { document.getElementById(id).value = ''; });
+  document.getElementById('fLevel').value = '';
+  clearImg('fImg','fPrev','fFname');
+}
+function setFMode(edit) {
+  document.getElementById('fTitle').textContent = edit ? 'Edit Formal Student' : 'Add Formal Student';
+  document.getElementById('fEditBar').classList.toggle('show', edit);
+  document.getElementById('fAddBtn').style.display    = edit ? 'none' : '';
+  document.getElementById('fUpdBtn').style.display    = edit ? ''     : 'none';
+  document.getElementById('fCancelBtn').style.display = edit ? ''     : 'none';
+}
+function renderFormal() {
+  var list = getMeta('sch_formal');
+  document.getElementById('fBadge').textContent = list.length + ' student' + (list.length !== 1 ? 's' : '');
+  var wrap = document.getElementById('fTable');
+  if (!list.length) { wrap.innerHTML = '<div class="empty-msg">No formal students yet.</div>'; return; }
+  var tbody = document.createElement('tbody');
+  list.forEach(function(s) {
+    var k = reg(s); var src = getImgSrc(s);
+    var tr = document.createElement('tr');
+    var avDiv = document.createElement('div');
+    avDiv.className = 't-av'; avDiv.style.cursor = 'pointer';
+    avDiv.onclick = function() { openPM(k); };
+    if (src) { var img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.style.cssText='width:34px;height:34px;border-radius:50%;object-fit:cover'; avDiv.appendChild(img); }
+    else { avDiv.textContent = (s.name || '?').charAt(0).toUpperCase(); }
+    var td1 = document.createElement('td'); td1.appendChild(avDiv);
+    var td2 = document.createElement('td'); td2.innerHTML = '<strong>' + esc(s.name) + '</strong>';
+    var td3 = document.createElement('td'); td3.textContent = s.date  || '—';
+    var td4 = document.createElement('td'); td4.textContent = s.level || '—';
+    var td5 = document.createElement('td');
+    var btnE = document.createElement('button'); btnE.className='btn-e'; btnE.textContent='Edit'; btnE.onclick=function(){editFormal(s.id);};
+    var btnD = document.createElement('button'); btnD.className='btn-d'; btnD.textContent='Delete'; btnD.onclick=function(){deleteFormal(s.id);};
+    td5.appendChild(btnE); td5.appendChild(btnD);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+    tbody.appendChild(tr);
+  });
+  var tbl = document.createElement('table'); tbl.className='data-tbl';
+  tbl.innerHTML='<thead><tr><th>Photo</th><th>Name</th><th>Year</th><th>Level</th><th>Actions</th></tr></thead>';
+  tbl.appendChild(tbody); wrap.innerHTML=''; wrap.appendChild(tbl);
+}
+
+/* ==========================================================
+   RECENT STUDENTS
+   ========================================================== */
+var rEditId = null;
+function addRecent() {
+  var name    = document.getElementById('rName').value.trim();
+  var year    = document.getElementById('rYear').value.trim();
+  var classId = document.getElementById('rClass').value;
+  if (!name)    { showToast('Please enter student name.'); return; }
+  if (!classId) { showToast('Please select a class.');     return; }
+  function save(imgUrl) {
+    var list = getMeta('sch_recent');
+    list.push({ id: Date.now(), name: name, date: year, classId: classId, imgUrl: imgUrl || null });
+    setMeta('sch_recent', list);
+    clearRForm(); renderRecent(); showToast('Recent student added.');
+  }
+  var file = _pendFiles['rImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'rProg','rProgFill','rProgLabel').then(save); }
+  else save(null);
+}
+function updateRecent() {
+  var name    = document.getElementById('rName').value.trim();
+  var year    = document.getElementById('rYear').value.trim();
+  var classId = document.getElementById('rClass').value;
+  if (!name)    { showToast('Please enter student name.'); return; }
+  if (!classId) { showToast('Please select a class.');     return; }
+  var list = getMeta('sch_recent');
+  var idx  = list.findIndex(function(x) { return x.id === rEditId; });
+  var existing = idx > -1 ? list[idx].imgUrl : null;
+  function save(imgUrl) {
+    if (idx > -1) list[idx] = Object.assign({}, list[idx], { name: name, date: year, classId: classId, imgUrl: imgUrl || existing });
+    setMeta('sch_recent', list);
+    rEditId = null; setRMode(false); clearRForm(); renderRecent(); showToast('Student updated.');
+  }
+  var file = _pendFiles['rImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'rProg','rProgFill','rProgLabel').then(save); }
+  else save(existing);
+}
+function editRecent(id) {
+  var item = getMeta('sch_recent').find(function(x) { return x.id === id; });
+  if (!item) return;
+  rEditId = id;
+  document.getElementById('rName').value  = item.name    || '';
+  document.getElementById('rYear').value  = item.date    || '';
+  document.getElementById('rClass').value = item.classId || '';
+  if (item.imgUrl) { var p = document.getElementById('rPrev'); p.src = item.imgUrl; p.classList.remove('hidden'); }
+  setRMode(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function deleteRecent(id) {
+  if (!confirm('Delete this student?')) return;
+  setMeta('sch_recent', getMeta('sch_recent').filter(function(x) { return x.id !== id; }));
+  if (rEditId === id) { rEditId = null; setRMode(false); clearRForm(); }
+  renderRecent(); showToast('Student deleted.');
+}
+function cancelEditR() { rEditId = null; setRMode(false); clearRForm(); }
+function clearRForm() {
+  ['rName','rYear'].forEach(function(id) { document.getElementById(id).value = ''; });
+  document.getElementById('rClass').value = '';
+  clearImg('rImg','rPrev','rFname');
+}
+function setRMode(edit) {
+  document.getElementById('rTitle').textContent = edit ? 'Edit Recent Student' : 'Add Recent Student';
+  document.getElementById('rEditBar').classList.toggle('show', edit);
+  document.getElementById('rAddBtn').style.display    = edit ? 'none' : '';
+  document.getElementById('rUpdBtn').style.display    = edit ? ''     : 'none';
+  document.getElementById('rCancelBtn').style.display = edit ? ''     : 'none';
+}
+function renderRecent() {
+  var list = getMeta('sch_recent');
+  document.getElementById('rBadge').textContent = list.length + ' student' + (list.length !== 1 ? 's' : '');
+  var wrap = document.getElementById('rTable');
+  if (!list.length) { wrap.innerHTML = '<div class="empty-msg">No recent students yet.</div>'; return; }
+  var tbody = document.createElement('tbody');
+  list.forEach(function(s) {
+    var k = reg(s); var src = getImgSrc(s);
+    var tr = document.createElement('tr');
+    var avDiv = document.createElement('div');
+    avDiv.className = 't-av'; avDiv.style.cursor = 'pointer';
+    avDiv.onclick = function() { openPM(k); };
+    if (src) { var img = document.createElement('img'); img.src=src; img.alt=''; img.loading='lazy'; img.style.cssText='width:34px;height:34px;border-radius:50%;object-fit:cover'; avDiv.appendChild(img); }
+    else { avDiv.textContent = (s.name || '?').charAt(0).toUpperCase(); }
+    var td1=document.createElement('td'); td1.appendChild(avDiv);
+    var td2=document.createElement('td'); td2.innerHTML='<strong>'+esc(s.name)+'</strong>';
+    var td3=document.createElement('td'); td3.textContent=s.date||'—';
+    var td4=document.createElement('td'); td4.textContent=s.classId||'—';
+    var td5=document.createElement('td');
+    var btnE=document.createElement('button'); btnE.className='btn-e'; btnE.textContent='Edit'; btnE.onclick=function(){editRecent(s.id);};
+    var btnD=document.createElement('button'); btnD.className='btn-d'; btnD.textContent='Delete'; btnD.onclick=function(){deleteRecent(s.id);};
+    td5.appendChild(btnE); td5.appendChild(btnD);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+    tbody.appendChild(tr);
+  });
+  var tbl=document.createElement('table'); tbl.className='data-tbl';
+  tbl.innerHTML='<thead><tr><th>Photo</th><th>Name</th><th>Year</th><th>Class</th><th>Actions</th></tr></thead>';
+  tbl.appendChild(tbody); wrap.innerHTML=''; wrap.appendChild(tbl);
+}
+
+/* ==========================================================
+   GALLERY
+   ========================================================== */
+function addGalleryImg() {
+  var caption = document.getElementById('galCaption').value.trim();
+  var file = _pendFiles['galImg'];
+  if (!file) { showToast('Please select an image.'); return; }
+  showToast('Uploading image...');
+  uploadToCloudinary(file,'galProg','galProgFill','galProgLabel').then(function(imgUrl) {
+    if (!imgUrl) { showToast('Gallery upload failed.'); return; }
+    var list = getMeta('sch_gallery');
+    list.push({ id: Date.now(), imgUrl: imgUrl, caption: caption });
+    setMeta('sch_gallery', list);
+    document.getElementById('galCaption').value = '';
+    clearImg('galImg','galPrev','galFname');
+    renderGallery(); showToast('Gallery image added.');
+  });
+}
+function deleteGalleryImg(id) {
+  if (!confirm('Remove this image?')) return;
+  setMeta('sch_gallery', getMeta('sch_gallery').filter(function(x) { return x.id !== id; }));
+  renderGallery(); showToast('Image removed.');
+}
+function renderGallery() {
+  var list = getMeta('sch_gallery');
+  document.getElementById('galBadge').textContent = list.length + ' image' + (list.length !== 1 ? 's' : '');
+  var grid = document.getElementById('galGrid');
+  grid.innerHTML = '';
+  if (!list.length) { grid.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">No gallery images yet.</div>'; return; }
+  list.forEach(function(img) {
+    if (!img.imgUrl) return;
+    var wrap = document.createElement('div'); wrap.className = 'ga-item';
+    var imgEl = document.createElement('img');
+    imgEl.src = img.imgUrl; imgEl.alt = esc(img.caption || ''); imgEl.loading = 'lazy';
+    imgEl.onclick = function() { openImgPopup(img.imgUrl, img.caption || 'Gallery', ''); };
+    imgEl.style.cursor = 'pointer';
+    var btn = document.createElement('button'); btn.className = 'ga-del'; btn.title = 'Remove';
+    btn.textContent = '✕'; btn.onclick = function() { deleteGalleryImg(img.id); };
+    wrap.appendChild(imgEl); wrap.appendChild(btn);
+    if (img.caption) { var cap = document.createElement('div'); cap.className='ga-cap'; cap.textContent=img.caption; wrap.appendChild(cap); }
+    grid.appendChild(wrap);
+  });
+}
+
+/* ==========================================================
+   HOSTEL IMAGES
+   ========================================================== */
+function addHostelImg() {
+  var file = _pendFiles['hostelImg'];
+  if (!file) { showToast('Please select an image.'); return; }
+  showToast('Uploading image...');
+  uploadToCloudinary(file,'hostelProg','hostelProgFill','hostelProgLabel').then(function(imgUrl) {
+    if (!imgUrl) { showToast('Hostel upload failed.'); return; }
+    var list = getMeta('sch_hostel_imgs');
+    list.push({ id: Date.now(), imgUrl: imgUrl });
+    setMeta('sch_hostel_imgs', list);
+    clearImg('hostelImg','hostelPrev','hostelFname');
+    renderHostel(); showToast('Hostel image added.');
+  });
+}
+function deleteHostelImg(id) {
+  if (!confirm('Remove this hostel image?')) return;
+  setMeta('sch_hostel_imgs', getMeta('sch_hostel_imgs').filter(function(x) { return x.id !== id; }));
+  renderHostel(); showToast('Image removed.');
+}
+function renderHostel() {
+  var list = getMeta('sch_hostel_imgs');
+  document.getElementById('hostelBadge').textContent = list.length + ' image' + (list.length !== 1 ? 's' : '');
+  var grid = document.getElementById('hostelGrid');
+  grid.innerHTML = '';
+  if (!list.length) { grid.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">No hostel images yet.</div>'; return; }
+  list.forEach(function(img) {
+    if (!img.imgUrl) return;
+    var wrap = document.createElement('div'); wrap.className = 'ga-item';
+    var imgEl = document.createElement('img');
+    imgEl.src = img.imgUrl; imgEl.alt = 'Hostel'; imgEl.loading = 'lazy';
+    imgEl.style.cssText = 'width:100%;height:100%;object-fit:cover;cursor:pointer';
+    imgEl.onclick = function() { openImgPopup(img.imgUrl, 'Hostel', ''); };
+    var btn = document.createElement('button'); btn.className='ga-del'; btn.title='Remove';
+    btn.textContent='✕'; btn.onclick=function(){deleteHostelImg(img.id);};
+    wrap.appendChild(imgEl); wrap.appendChild(btn);
+    grid.appendChild(wrap);
+  });
+}
+
+/* ==========================================================
+   EVENTS
+   ========================================================== */
+var evEditId = null;
+function addEvent() {
+  var title = document.getElementById('evTitleInp').value.trim();
+  var date  = document.getElementById('evDate').value;
+  var time  = document.getElementById('evTime').value.trim();
+  var badge = document.getElementById('evBadge').value.trim();
+  var desc  = document.getElementById('evDesc').value.trim();
+  if (!title) { showToast('Please enter event title.'); return; }
+  var list = getMeta('sch_events');
+  list.push({ id: Date.now(), title: title, date: date, time: time, badge: badge, desc: desc });
+  setMeta('sch_events', list); clearEvForm(); renderEvents(); showToast('Event added.');
+}
+function updateEvent() {
+  var title = document.getElementById('evTitleInp').value.trim();
+  var date  = document.getElementById('evDate').value;
+  var time  = document.getElementById('evTime').value.trim();
+  var badge = document.getElementById('evBadge').value.trim();
+  var desc  = document.getElementById('evDesc').value.trim();
+  if (!title) { showToast('Please enter event title.'); return; }
+  var list = getMeta('sch_events');
+  var idx  = list.findIndex(function(x) { return x.id === evEditId; });
+  if (idx > -1) list[idx] = Object.assign({}, list[idx], { title: title, date: date, time: time, badge: badge, desc: desc });
+  setMeta('sch_events', list); evEditId=null; setEvMode(false); clearEvForm(); renderEvents(); showToast('Event updated.');
+}
+function editEvent(id) {
+  var item = getMeta('sch_events').find(function(x) { return x.id === id; });
+  if (!item) return; evEditId = id;
+  document.getElementById('evTitleInp').value = item.title || '';
+  document.getElementById('evDate').value     = item.date  || '';
+  document.getElementById('evTime').value     = item.time  || '';
+  document.getElementById('evBadge').value    = item.badge || '';
+  document.getElementById('evDesc').value     = item.desc  || '';
+  setEvMode(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function deleteEvent(id) {
+  if (!confirm('Delete this event?')) return;
+  setMeta('sch_events', getMeta('sch_events').filter(function(x) { return x.id !== id; }));
+  if (evEditId === id) { evEditId = null; setEvMode(false); clearEvForm(); }
+  renderEvents(); showToast('Event deleted.');
+}
+function cancelEditEv() { evEditId = null; setEvMode(false); clearEvForm(); }
+function clearEvForm() {
+  ['evTitleInp','evDate','evTime','evBadge','evDesc'].forEach(function(id) { document.getElementById(id).value = ''; });
+}
+function setEvMode(edit) {
+  document.getElementById('evTitle').textContent = edit ? 'Edit Event' : 'Add Event';
+  document.getElementById('evEditBar').classList.toggle('show', edit);
+  document.getElementById('evAddBtn').style.display    = edit ? 'none' : '';
+  document.getElementById('evUpdBtn').style.display    = edit ? ''     : 'none';
+  document.getElementById('evCancelBtn').style.display = edit ? ''     : 'none';
+}
+function renderEvents() {
+  var list = getMeta('sch_events');
+  document.getElementById('evBadgeCount').textContent = list.length + ' event' + (list.length !== 1 ? 's' : '');
+  var wrap = document.getElementById('evList');
+  wrap.innerHTML = '';
+  if (!list.length) { wrap.innerHTML = '<div class="empty-msg">No events yet.</div>'; return; }
+  list.forEach(function(ev) {
+    var item = document.createElement('div'); item.className = 'ev-item';
+    var info = document.createElement('div'); info.className = 'ev-info';
+    var ttl  = document.createElement('div'); ttl.className='ev-title-text'; ttl.textContent = ev.title;
+    var meta = document.createElement('div'); meta.className='ev-meta-text';
+    meta.textContent = (ev.date || '') + ' ' + (ev.time || '') + (ev.badge ? ' [' + ev.badge + ']' : '');
+    info.appendChild(ttl); info.appendChild(meta);
+    if (ev.desc) { var d=document.createElement('div'); d.className='ev-meta-text'; d.style.marginTop='2px'; d.textContent=ev.desc; info.appendChild(d); }
+    var acts = document.createElement('div'); acts.className = 'ev-actions';
+    var btnE=document.createElement('button'); btnE.className='btn-e'; btnE.textContent='Edit'; btnE.onclick=function(){editEvent(ev.id);};
+    var btnD=document.createElement('button'); btnD.className='btn-d'; btnD.textContent='Delete'; btnD.onclick=function(){deleteEvent(ev.id);};
+    acts.appendChild(btnE); acts.appendChild(btnD);
+    item.appendChild(info); item.appendChild(acts);
+    wrap.appendChild(item);
+  });
+}
+
+/* ==========================================================
+   SETTINGS
+   ========================================================== */
+function loadSettings() {
+  var c = JSON.parse(localStorage.getItem('sch_contact') || '{}');
+  document.getElementById('sPhone').value = c.phone    || '';
+  document.getElementById('sWa').value    = c.whatsapp || '';
+  document.getElementById('sEmail').value = c.email   || '';
+  document.getElementById('sAddr').value  = c.address  || '';
+  var s = JSON.parse(localStorage.getItem('sch_social') || '{}');
+  document.getElementById('sFb').value = s.fb || '';
+  document.getElementById('sTw').value = s.tw || '';
+  document.getElementById('sIg').value = s.ig || '';
+}
+function saveContact() {
+  var obj = {
+    phone:    document.getElementById('sPhone').value.trim(),
+    whatsapp: document.getElementById('sWa').value.trim(),
+    email:    document.getElementById('sEmail').value.trim(),
+    address:  document.getElementById('sAddr').value.trim()
+  };
+  localStorage.setItem('sch_contact', JSON.stringify(obj));
+  notifyChange('sch_contact'); showToast('Contact information saved.');
+}
+function saveSocial() {
+  var obj = {
+    fb: document.getElementById('sFb').value.trim(),
+    tw: document.getElementById('sTw').value.trim(),
+    ig: document.getElementById('sIg').value.trim()
+  };
+  localStorage.setItem('sch_social', JSON.stringify(obj));
+  notifyChange('sch_social'); showToast('Social links saved.');
+}
+function renderDash() {
+  var items = [
+    { label: 'Teachers',       count: getMeta('sch_teachers').length,    color: 'var(--purple)' },
+    { label: 'Formal Students',count: getMeta('sch_formal').length,      color: 'var(--navy)'   },
+    { label: 'Recent Students',count: getMeta('sch_recent').length,      color: '#16a34a'       },
+    { label: 'WAEC Results',   count: getMeta('sch_results').length,     color: '#dc2626'       },
+    { label: 'Gallery Images', count: getMeta('sch_gallery').length,     color: 'var(--gold2)'  },
+    { label: 'Hostel Images',  count: getMeta('sch_hostel_imgs').length, color: '#2563eb'       },
+    { label: 'Events',         count: getMeta('sch_events').length,      color: '#d97706'       },
+  ];
+  var wrap = document.getElementById('dashSummary');
+  wrap.innerHTML = '';
+  items.forEach(function(it) {
+    var div = document.createElement('div');
+    div.style.cssText = 'background:var(--off-white);border:1px solid var(--border);border-radius:9px;padding:14px;text-align:center';
+    var num = document.createElement('div');
+    num.style.cssText = 'font-family:Cormorant Garamond,serif;font-size:26px;font-weight:700;line-height:1;color:' + it.color;
+    num.textContent = it.count;
+    var lbl = document.createElement('div');
+    lbl.style.cssText = 'font-size:10.5px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em';
+    lbl.textContent = it.label;
+    div.appendChild(num); div.appendChild(lbl);
+    wrap.appendChild(div);
+  });
+  updateStorageBar();
+}
+
+/* ==========================================================
+   WAEC RESULTS
+   ========================================================== */
+var resEditId = null;
+function parseGrades(raw) {
+  return raw.trim().split('\n').map(function(line) {
+    var parts = line.split(':');
+    if (parts.length < 2) return null;
+    var subject = parts[0].trim();
+    var grade   = parts.slice(1).join(':').trim();
+    return (subject && grade) ? { subject: subject, grade: grade } : null;
+  }).filter(Boolean);
+}
+function addResult() {
+  var name      = document.getElementById('resName').value.trim();
+  var rawGrades = document.getElementById('resGrades').value.trim();
+  if (!name) { showToast('Please enter student name.'); return; }
+  var grades = parseGrades(rawGrades);
+  if (!grades.length) { showToast('Enter at least one grade (format: Subject:Grade).'); return; }
+  function save(imgUrl) {
+    var list = getMeta('sch_results');
+    list.push({ id: Date.now(), name: name, grades: grades, imgUrl: imgUrl || null });
+    setMeta('sch_results', list);
+    clearResForm(); renderResults_admin(); showToast('Result added.');
+  }
+  var file = _pendFiles['resImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'resProg','resProgFill','resProgLabel').then(save); }
+  else save(null);
+}
+function updateResult() {
+  var name      = document.getElementById('resName').value.trim();
+  var rawGrades = document.getElementById('resGrades').value.trim();
+  if (!name) { showToast('Please enter student name.'); return; }
+  var grades = parseGrades(rawGrades);
+  if (!grades.length) { showToast('Enter at least one grade.'); return; }
+  var list = getMeta('sch_results');
+  var idx  = list.findIndex(function(x) { return x.id === resEditId; });
+  var existing = idx > -1 ? list[idx].imgUrl : null;
+  function save(imgUrl) {
+    if (idx > -1) list[idx] = Object.assign({}, list[idx], { name: name, grades: grades, imgUrl: imgUrl || existing });
+    setMeta('sch_results', list);
+    resEditId=null; setResMode(false); clearResForm(); renderResults_admin(); showToast('Result updated.');
+  }
+  var file = _pendFiles['resImg'];
+  if (file) { showToast('Uploading image...'); uploadToCloudinary(file,'resProg','resProgFill','resProgLabel').then(save); }
+  else save(existing);
+}
+function editResult(id) {
+  var item = getMeta('sch_results').find(function(x) { return x.id === id; });
+  if (!item) return; resEditId = id;
+  document.getElementById('resName').value   = item.name || '';
+  document.getElementById('resGrades').value = (item.grades || []).map(function(g) { return g.subject + ':' + g.grade; }).join('\n');
+  if (item.imgUrl) { var p=document.getElementById('resPrev'); p.src=item.imgUrl; p.classList.remove('hidden'); }
+  setResMode(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function deleteResult(id) {
+  if (!confirm('Delete this result?')) return;
+  setMeta('sch_results', getMeta('sch_results').filter(function(x) { return x.id !== id; }));
+  if (resEditId === id) { resEditId=null; setResMode(false); clearResForm(); }
+  renderResults_admin(); showToast('Result deleted.');
+}
+function cancelEditRes() { resEditId=null; setResMode(false); clearResForm(); }
+function clearResForm() {
+  ['resName','resGrades'].forEach(function(id) { document.getElementById(id).value = ''; });
+  clearImg('resImg','resPrev','resFname');
+}
+function setResMode(edit) {
+  document.getElementById('resTitle').textContent = edit ? 'Edit WAEC Result' : 'Add WAEC Result';
+  document.getElementById('resEditBar').classList.toggle('show', edit);
+  document.getElementById('resAddBtn').style.display    = edit ? 'none' : '';
+  document.getElementById('resUpdBtn').style.display    = edit ? ''     : 'none';
+  document.getElementById('resCancelBtn').style.display = edit ? ''     : 'none';
+}
+function renderResults_admin() {
+  var list = getMeta('sch_results');
+  document.getElementById('resBadge').textContent = list.length + ' result' + (list.length !== 1 ? 's' : '');
+  var wrap = document.getElementById('resTable');
+  if (!list.length) { wrap.innerHTML='<div class="empty-msg">No WAEC results added yet.</div>'; return; }
+  var tbody = document.createElement('tbody');
+  list.forEach(function(r) {
+    var k=reg(r); var src=getImgSrc(r);
+    var tr=document.createElement('tr');
+    var avDiv=document.createElement('div'); avDiv.className='t-av'; avDiv.style.cursor='pointer';
+    avDiv.onclick=function(){openPM(k);};
+    if(src){var img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';img.style.cssText='width:34px;height:34px;border-radius:50%;object-fit:cover';avDiv.appendChild(img);}
+    else{avDiv.textContent=(r.name||'?').charAt(0).toUpperCase();}
+    var td1=document.createElement('td');td1.appendChild(avDiv);
+    var td2=document.createElement('td');td2.innerHTML='<strong>'+esc(r.name)+'</strong>';
+    var gp=(r.grades||[]).slice(0,3).map(function(g){return esc(g.subject)+': <strong>'+esc(g.grade)+'</strong>';}).join(', ')+(r.grades&&r.grades.length>3?'...':'');
+    var td3=document.createElement('td');td3.style.cssText='font-size:11.5px;color:var(--muted)';td3.innerHTML=gp;
+    var td4=document.createElement('td');
+    var btnE=document.createElement('button');btnE.className='btn-e';btnE.textContent='Edit';btnE.onclick=function(){editResult(r.id);};
+    var btnD=document.createElement('button');btnD.className='btn-d';btnD.textContent='Delete';btnD.onclick=function(){deleteResult(r.id);};
+    td4.appendChild(btnE);td4.appendChild(btnD);
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
+    tbody.appendChild(tr);
+  });
+  var tbl=document.createElement('table');tbl.className='data-tbl';
+  tbl.innerHTML='<thead><tr><th>Photo</th><th>Name</th><th>Grades Preview</th><th>Actions</th></tr></thead>';
+  tbl.appendChild(tbody);wrap.innerHTML='';wrap.appendChild(tbl);
+}
+
+/* ==========================================================
+   INIT + TABS
+   ========================================================== */
+function initAdmin() {
+  loadLogoAdmin(); renderTeachers(); renderDash(); updateStorageBar();
+}
+document.querySelectorAll('.tab').forEach(function(t) {
+  t.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+    document.querySelectorAll('.sec-page').forEach(function(x) { x.classList.remove('active'); });
+    t.classList.add('active');
+    document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+    var tab = t.dataset.tab;
+    if (tab === 'teachers') renderTeachers();
+    if (tab === 'formal')   renderFormal();
+    if (tab === 'recent')   renderRecent();
+    if (tab === 'results')  renderResults_admin();
+    if (tab === 'gallery')  renderGallery();
+    if (tab === 'hostel')   renderHostel();
+    if (tab === 'events')   renderEvents();
+    if (tab === 'settings') { loadSettings(); renderDash(); }
+  });
+});
+window.addEventListener('load', function() { loadLogoAdmin(); updateStorageBar(); });
+</script>
+</body>
+</html>
